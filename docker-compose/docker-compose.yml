@@ -1,0 +1,34 @@
+services:
+  # 운영 서버 (main)
+  main-server:
+    build:
+      context: .. # 점 두 개(..)를 찍어서 한 단계 상위 폴더(프로젝트 루트)를 바라보게 하여 .jar 파일을 찾음
+      dockerfile: docker-compose/Dockerfile
+    # 컨테이너 내부 끼리 통신하는 포트 번호
+    expose:
+      - "8080"
+
+  # 개발 서버 (dev)
+  dev-server:
+    build:
+      context: ..
+      dockerfile: docker-compose/Dockerfile
+    # 컨테이너 내부 끼리 통신하는 포트 번호
+    expose:
+      - "8080"
+
+  # NGINX 서버
+  web-server:
+    image: nginx:latest
+    ports: # 컨테이너 외부(호스트) 포트 8080과 내부 8080을 연결합니다.
+      - "80:80"
+    volumes:
+#      domain-routing config 설정 파일
+#      - ../nginx/domain-routing.conf:/etc/nginx/domain-routing.conf
+
+#      load-balancer config 설정 파일
+      - ../nginx/load-balancer.conf:/etc/nginx/load-balancer.conf
+
+    depends_on:
+      - main-server
+      - dev-server

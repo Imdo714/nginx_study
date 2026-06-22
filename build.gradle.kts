@@ -22,6 +22,9 @@ repositories {
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web")
 
+    // 코틀린 전용 로깅 라이브러리 (내부적으로는 Slf4j 기반으로 작동)
+    implementation("io.github.oshai:kotlin-logging-jvm:5.0.0")
+
     testImplementation("org.jetbrains.kotlin:kotlin-test")
 }
 
